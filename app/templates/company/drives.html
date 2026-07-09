@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Company Drives | Placement Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-1">Your Placement Drives</h1>
+        <p class="text-muted mb-0">Create, edit, close, delete, and monitor recruitment drives.</p>
+    </div>
+    <a href="{{ url_for('company.create_drive') }}" class="btn btn-warning">Create Drive</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        {% if drives %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Drive</th>
+                            <th>Job Title</th>
+                            <th>Status</th>
+                            <th>Deadline</th>
+                            <th>Applicants</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for drive in drives %}
+                            <tr>
+                                <td>{{ drive.drive_name }}</td>
+                                <td>{{ drive.job_title }}</td>
+                                <td>{{ drive.status|capitalize }}</td>
+                                <td>{{ drive.application_deadline }}</td>
+                                <td>{{ applicant_counts.get(drive.id, 0) }}</td>
+                                <td class="d-flex flex-wrap gap-2">
+                                    <a href="{{ url_for('company.edit_drive', drive_id=drive.id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                    <a href="{{ url_for('company.view_applications', drive_id=drive.id) }}" class="btn btn-sm btn-outline-dark">Applications</a>
+
+                                    <form method="POST" action="{{ url_for('company.close_drive', drive_id=drive.id) }}">
+                                        <button class="btn btn-sm btn-warning" type="submit">Close</button>
+                                    </form>
+
+                                    <form method="POST" action="{{ url_for('company.delete_drive', drive_id=drive.id) }}">
+                                        <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted mb-0">No placement drives found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

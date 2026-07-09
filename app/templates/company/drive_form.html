@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ mode }} Drive | Placement Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">{{ mode }} Placement Drive</h1>
+
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.drive_name.label(class="form-label") }}
+                            {{ form.drive_name(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.job_title.label(class="form-label") }}
+                            {{ form.job_title(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.salary_package.label(class="form-label") }}
+                            {{ form.salary_package(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.location.label(class="form-label") }}
+                            {{ form.location(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.application_deadline.label(class="form-label") }}
+                            {{ form.application_deadline(class="form-control") }}
+                        </div>
+                        <div class="col-12 mb-3">
+                            {{ form.job_description.label(class="form-label") }}
+                            {{ form.job_description(class="form-control", rows="5") }}
+                        </div>
+                        <div class="col-12 mb-3">
+                            {{ form.eligibility_criteria.label(class="form-label") }}
+                            {{ form.eligibility_criteria(class="form-control", rows="4") }}
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-warning") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

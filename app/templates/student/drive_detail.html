@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Drive Details | Placement Portal{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <h1 class="h3 mb-1">{{ drive.drive_name }}</h1>
+        <p class="text-muted">{{ drive.company.company_name if drive.company else 'N/A' }}</p>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <div><strong>Job Title:</strong> {{ drive.job_title }}</div>
+            </div>
+            <div class="col-md-6">
+                <div><strong>Deadline:</strong> {{ drive.application_deadline }}</div>
+            </div>
+            <div class="col-md-6">
+                <div><strong>Salary Package:</strong> {{ drive.salary_package or 'N/A' }}</div>
+            </div>
+            <div class="col-md-6">
+                <div><strong>Location:</strong> {{ drive.location or 'N/A' }}</div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <h2 class="h5">Job Description</h2>
+            <p class="mb-0">{{ drive.job_description }}</p>
+        </div>
+
+        <div class="mb-4">
+            <h2 class="h5">Eligibility Criteria</h2>
+            <p class="mb-0">{{ drive.eligibility_criteria or 'Not specified.' }}</p>
+        </div>
+
+        {% if existing_application %}
+            <div class="alert alert-info mb-0">
+                You have already applied for this drive. Current status: <strong>{{ existing_application.status|capitalize }}</strong>
+            </div>
+        {% else %}
+            <form method="POST" action="{{ url_for('student.apply_to_drive', drive_id=drive.id) }}">
+                <button type="submit" class="btn btn-primary">Apply Now</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

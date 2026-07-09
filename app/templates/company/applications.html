@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Drive Applications | Placement Portal{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h1 class="h3 mb-1">Applications for {{ drive.drive_name }}</h1>
+    <p class="text-muted mb-0">Review applicants and update selection outcomes.</p>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        {% if applications %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>College ID</th>
+                            <th>Department</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Applied On</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for application in applications %}
+                            <tr>
+                                <td>{{ application.student.full_name if application.student else 'N/A' }}</td>
+                                <td>{{ application.student.college_id if application.student else 'N/A' }}</td>
+                                <td>{{ application.student.department if application.student else 'N/A' }}</td>
+                                <td>{{ application.student.phone if application.student else 'N/A' }}</td>
+                                <td>{{ application.status|capitalize }}</td>
+                                <td>{{ application.application_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td class="d-flex flex-wrap gap-2">
+                                    <form method="POST" action="{{ url_for('company.update_application_status', application_id=application.id, new_status='shortlisted') }}">
+                                        <button class="btn btn-sm btn-primary" type="submit">Shortlist</button>
+                                    </form>
+                                    <form method="POST" action="{{ url_for('company.update_application_status', application_id=application.id, new_status='selected') }}">
+                                        <button class="btn btn-sm btn-success" type="submit">Select</button>
+                                    </form>
+                                    <form method="POST" action="{{ url_for('company.update_application_status', application_id=application.id, new_status='rejected') }}">
+                                        <button class="btn btn-sm btn-danger" type="submit">Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted mb-0">No applications received for this drive yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Students | Placement Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-1">Students</h1>
+        <p class="text-muted mb-0">Search students and manage account access.</p>
+    </div>
+</div>
+
+<form method="GET" class="row g-2 mb-3">
+    <div class="col-md-8">
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search by name, college ID, or contact"
+            value="{{ search }}"
+        >
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-dark" type="submit">Search</button>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('admin.students') }}" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        {% if students %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>College ID</th>
+                            <th>Department</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Blacklisted</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                            <tr>
+                                <td>{{ student.full_name }}</td>
+                                <td>{{ student.college_id }}</td>
+                                <td>{{ student.department }}</td>
+                                <td>{{ student.phone }}</td>
+                                <td>{{ student.placement_status|capitalize }}</td>
+                                <td>
+                                    {% if student.user and student.user.is_blacklisted %}
+                                        Yes
+                                    {% else %}
+                                        No
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <form method="POST" action="{{ url_for('admin.toggle_student_blacklist', student_id=student.id) }}">
+                                        <button class="btn btn-sm btn-danger" type="submit">
+                                            {% if student.user and student.user.is_blacklisted %}
+                                                Re-activate
+                                            {% else %}
+                                                Blacklist
+                                            {% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted mb-0">No matching students found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

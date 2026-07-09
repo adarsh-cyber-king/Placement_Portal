@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Companies | Placement Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-1">Companies</h1>
+        <p class="text-muted mb-0">Approve, reject, search, and control company accounts.</p>
+    </div>
+</div>
+
+<form method="GET" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search by company name"
+            value="{{ search }}"
+        >
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-dark" type="submit">Search</button>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('admin.companies') }}" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        {% if companies %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Company Name</th>
+                            <th>HR Contact</th>
+                            <th>HR Email</th>
+                            <th>Approval</th>
+                            <th>Blacklisted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for company in companies %}
+                            <tr>
+                                <td>{{ company.company_name }}</td>
+                                <td>{{ company.hr_name }}</td>
+                                <td>{{ company.hr_email }}</td>
+                                <td>{{ company.approval_status|capitalize }}</td>
+                                <td>
+                                    {% if company.user and company.user.is_blacklisted %}
+                                        Yes
+                                    {% else %}
+                                        No
+                                    {% endif %}
+                                </td>
+                                <td class="d-flex flex-wrap gap-2">
+                                    <form method="POST" action="{{ url_for('admin.approve_company', company_id=company.id) }}">
+                                        <button class="btn btn-sm btn-success" type="submit">Approve</button>
+                                    </form>
+
+                                    <form method="POST" action="{{ url_for('admin.reject_company', company_id=company.id) }}">
+                                        <button class="btn btn-sm btn-warning" type="submit">Reject</button>
+                                    </form>
+
+                                    <form method="POST" action="{{ url_for('admin.toggle_company_blacklist', company_id=company.id) }}">
+                                        <button class="btn btn-sm btn-danger" type="submit">
+                                            {% if company.user and company.user.is_blacklisted %}
+                                                Re-activate
+                                            {% else %}
+                                                Blacklist
+                                            {% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted mb-0">No matching companies found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

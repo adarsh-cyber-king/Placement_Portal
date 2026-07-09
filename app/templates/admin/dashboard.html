@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Placement Portal{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3">Admin Dashboard</h1>
+    <p class="text-muted mb-0">Central governance console for placements, approvals, and account control.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="text-muted small">Total Students</div>
+                <div class="h3 mb-0">{{ total_students }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="text-muted small">Total Companies</div>
+                <div class="h3 mb-0">{{ total_companies }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="text-muted small">Total Drives</div>
+                <div class="h3 mb-0">{{ total_drives }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="text-muted small">Applications</div>
+                <div class="h3 mb-0">{{ total_applications }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="h5">Approval Queue</h2>
+                <p class="mb-1">Pending company approvals: <strong>{{ pending_companies }}</strong></p>
+                <p class="mb-0">Pending drive approvals: <strong>{{ pending_drives }}</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="h5">Recent Companies</h2>
+                {% if recent_companies %}
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Status</th>
+                                    <th>Blacklisted</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for company in recent_companies %}
+                                    <tr>
+                                        <td>{{ company.company_name }}</td>
+                                        <td>{{ company.approval_status|capitalize }}</td>
+                                        <td>
+                                            {% if company.user and company.user.is_blacklisted %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No company records found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="h5">Recent Drives</h2>
+                {% if recent_drives %}
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Drive</th>
+                                    <th>Company</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for drive in recent_drives %}
+                                    <tr>
+                                        <td>{{ drive.drive_name }}</td>
+                                        <td>{{ drive.company.company_name if drive.company else 'N/A' }}</td>
+                                        <td>{{ drive.status|capitalize }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No drive records found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

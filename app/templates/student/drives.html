@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Approved Drives | Placement Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-1">Approved Placement Drives</h1>
+        <p class="text-muted mb-0">Browse active approved drives and apply once per opportunity.</p>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        {% if drives %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Drive</th>
+                            <th>Company</th>
+                            <th>Job Title</th>
+                            <th>Deadline</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for drive in drives %}
+                            <tr>
+                                <td>{{ drive.drive_name }}</td>
+                                <td>{{ drive.company.company_name if drive.company else 'N/A' }}</td>
+                                <td>{{ drive.job_title }}</td>
+                                <td>{{ drive.application_deadline }}</td>
+                                <td>
+                                    {% if drive.id in applied_drive_ids %}
+                                        <span class="badge text-bg-secondary">Applied</span>
+                                    {% else %}
+                                        <a href="{{ url_for('student.drive_detail', drive_id=drive.id) }}" class="btn btn-sm btn-primary">View & Apply</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted mb-0">No approved drives are available.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
